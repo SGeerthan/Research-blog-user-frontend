@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getPosts } from '../services/postsService';
+import { X } from "lucide-react"; 
 
 const SinglePost = () => {
   const { id } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null); // for modal
 
   useEffect(() => {
     fetchPost();
@@ -40,33 +42,45 @@ const SinglePost = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-10 px-4 space-y-6">
-        <br />        <br />
+     <div className="max-w-4xl mx-auto py-10 px-4 space-y-6 relative">
+     <br/><br/>
+      <Link to="/research" className="text-blue-600 hover:underline">
+        ← Back to Posts
+      </Link>
 
-      <Link to="/research" className="text-blue-600 hover:underline">← Back to Posts</Link>
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold text-gray-800">{post.author} Research</h1>
+        <p className="text-gray-500 text-sm">
+          {new Date(post.createdAt).toLocaleDateString()}
+        </p>
+      </div>
 
-      <h1 className="text-3xl font-bold text-gray-800">{post.author} Research</h1>
-      <p className="text-gray-500">{new Date(post.createdAt).toLocaleDateString()}</p>
+      {/* Blog Content */}
+      <div className="prose max-w-none text-gray-700 leading-relaxed">
+        <p className="whitespace-pre-line">{post.description}</p>
+      </div>
 
-      {/* Full Images */}
+      {/* Image Grid */}
       {post.images?.length > 0 && (
-        <div className="space-y-4 mt-4">
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
           {post.images.map((img, idx) => (
-            <img
+            <div
               key={idx}
-              src={`http://localhost:5000/${img}`}
-              alt={`Post image ${idx + 1}`}
-              className="w-full rounded-lg object-cover"
-            />
+              className="overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer"
+              onClick={() => setSelectedImage(`http://localhost:5000/${img}`)}
+            >
+              <img
+                src={`http://localhost:5000/${img}`}
+                alt={`Post image ${idx + 1}`}
+                className="w-full h-40 object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </div>
           ))}
         </div>
       )}
 
-      {/* Description */}
-      <p className="text-gray-700 mt-6 whitespace-pre-line">{post.description}</p>
-
       {/* Optional Links */}
-      <div className="mt-6 flex flex-col md:flex-row gap-4">
+      <div className="mt-8 flex flex-col md:flex-row gap-4">
         {post.hyperlink && (
           <a
             href={post.hyperlink}
@@ -74,7 +88,7 @@ const SinglePost = () => {
             rel="noopener noreferrer"
             className="px-4 py-2 border border-gray-300 rounded text-gray-800 hover:shadow transition-shadow"
           >
-            View Research Link
+            🔗 View Research Link
           </a>
         )}
         {post.pdf && (
@@ -84,10 +98,38 @@ const SinglePost = () => {
             rel="noopener noreferrer"
             className="px-4 py-2 border border-gray-300 rounded text-gray-800 hover:shadow transition-shadow"
           >
-            View PDF
+            📄 View PDF
           </a>
         )}
       </div>
+
+      {/* ✅ Image Modal */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="relative max-w-3xl w-[90%] mx-auto"
+            onClick={(e) => e.stopPropagation()} // prevent closing on inner click
+          >
+            {/* Close button */}
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute -top-8 right-0 text-gray-200 hover:text-white transition"
+            >
+              <X size={28} />
+            </button>
+
+            {/* Image */}
+            <img
+              src={selectedImage}
+              alt="Full preview"
+              className="w-full h-auto rounded-lg shadow-lg"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
