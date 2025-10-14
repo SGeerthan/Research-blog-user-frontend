@@ -2,8 +2,23 @@ import axios from "axios";
 
 const API = "https://research-blog-backend-4b6h.vercel.app/api/posts";
 
+// Configure axios defaults
+axios.defaults.headers.common['Accept'] = 'application/json';
+axios.defaults.headers.common['Content-Type'] = 'application/json';
+
 // Get all posts
-export const getPosts = () => axios.get(API);
+export const getPosts = () => {
+  console.log('Making API call to:', API);
+  return axios.get(API)
+    .then(response => {
+      console.log('API Response:', response);
+      return response;
+    })
+    .catch(error => {
+      console.error('API Error:', error);
+      throw error;
+    });
+};
 
 // Create a post
 export const createPost = (formData, token) =>

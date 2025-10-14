@@ -20,13 +20,18 @@ const Posts = () => {
   const fetchPosts = async () => {
     try {
       setLoading(true);
+      console.log('Starting to fetch posts...');
       const response = await getPosts();
+      console.log('Posts fetched successfully:', response.data);
       setPosts(response.data);
       setDisplayedPosts(response.data.slice(0, BATCH_SIZE));
       setError(null);
     } catch (err) {
-      setError('Failed to fetch posts');
-      console.error('Error fetching posts:', err);
+      console.error('Detailed error fetching posts:', err);
+      console.error('Error response:', err.response);
+      console.error('Error status:', err.response?.status);
+      console.error('Error data:', err.response?.data);
+      setError(`Failed to fetch posts: ${err.message} (Status: ${err.response?.status || 'Unknown'})`);
     } finally {
       setLoading(false);
     }
