@@ -88,7 +88,7 @@ const Posts = () => {
             {post.images?.length > 0 && (
               <div className="relative">
                 <img
-                  src={`http://localhost:5000/${post.images[0]}`}
+                  src={`https://research-blog-backend-4b6h.vercel.app/${post.images[0]}`}
                   alt={post.description || 'Post image'}
                   className="w-full h-48 object-cover"
                 />
@@ -122,7 +122,7 @@ const Posts = () => {
                 )}
                 {post.pdf && (
                   <a
-                    href={`http://localhost:5000/${post.pdf}`}
+                    href={`https://research-blog-backend-4b6h.vercel.app/${post.pdf}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-800 text-sm rounded hover:shadow w-full justify-center transition-shadow"
@@ -138,7 +138,7 @@ const Posts = () => {
                   {post.images.slice(1, 4).map((image, idx) => (
                     <img
                       key={idx}
-                      src={`http://localhost:5000/${image}`}
+                      src={`https://research-blog-backend-4b6h.vercel.app/${image}`}
                       alt={`Additional image ${idx + 2}`}
                       className="w-full h-20 object-cover rounded"
                     />

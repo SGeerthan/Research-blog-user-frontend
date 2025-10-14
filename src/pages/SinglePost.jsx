@@ -67,10 +67,10 @@ const SinglePost = () => {
             <div
               key={idx}
               className="overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer"
-              onClick={() => setSelectedImage(`http://localhost:5000/${img}`)}
+              onClick={() => setSelectedImage(`https://research-blog-backend-4b6h.vercel.app/${img}`)}
             >
               <img
-                src={`http://localhost:5000/${img}`}
+                src={`https://research-blog-backend-4b6h.vercel.app/${img}`}
                 alt={`Post image ${idx + 1}`}
                 className="w-full h-40 object-cover hover:scale-105 transition-transform duration-300"
               />
@@ -93,7 +93,7 @@ const SinglePost = () => {
         )}
         {post.pdf && (
           <a
-            href={`http://localhost:5000/${post.pdf}`}
+            href={`https://research-blog-backend-4b6h.vercel.app/${post.pdf}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 border border-gray-300 rounded text-gray-800 hover:shadow transition-shadow"
