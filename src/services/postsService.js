@@ -1,6 +1,10 @@
 import axios from "axios";
 
-const API = "https://research-blog-backend-4b6h.vercel.app/api/posts";
+// Use relative API in production (Netlify will proxy via public/_redirects)
+// Fallback to env or absolute during local dev if needed
+const API = import.meta?.env?.VITE_API_BASE
+  ? `${import.meta.env.VITE_API_BASE}/api/posts`
+  : "/api/posts";
 
 // Configure axios defaults
 axios.defaults.headers.common['Accept'] = 'application/json';

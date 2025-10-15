@@ -1,2 +1,5 @@
 /* /index.html 200
 
+# Proxy API requests to backend to avoid CORS in production
+/api/* https://research-blog-backend-4b6h.vercel.app/api/:splat 200
+
