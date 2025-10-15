@@ -3,6 +3,14 @@ import { getPosts } from '../services/postsService';
 import { useNavigate } from 'react-router-dom';
 
 const Posts = () => {
+  // Resolve image URL to support both Cloudinary absolute URLs and backend-relative paths
+  const resolveImageUrl = (img) => {
+    const BASE = 'https://research-blog-backend-4b6h.vercel.app/';
+    const path = typeof img === 'string' ? img : (img?.secure_url || img?.url || img?.path || '');
+    if (!path) return '';
+    return /^https?:\/\//i.test(path) ? path : `${BASE}${path.replace(/^\/+/, '')}`;
+  };
+
   const [posts, setPosts] = useState([]);
   const [displayedPosts, setDisplayedPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -93,7 +101,7 @@ const Posts = () => {
             {post.images?.length > 0 && (
               <div className="relative">
                 <img
-                  src={`https://research-blog-backend-4b6h.vercel.app/${post.images[0]}`}
+                  src={resolveImageUrl(post.images[0])}
                   alt={post.description || 'Post image'}
                   className="w-full h-48 object-cover"
                 />
@@ -143,7 +151,7 @@ const Posts = () => {
                   {post.images.slice(1, 4).map((image, idx) => (
                     <img
                       key={idx}
-                      src={`https://research-blog-backend-4b6h.vercel.app/${image}`}
+                      src={resolveImageUrl(image)}
                       alt={`Additional image ${idx + 2}`}
                       className="w-full h-20 object-cover rounded"
                     />

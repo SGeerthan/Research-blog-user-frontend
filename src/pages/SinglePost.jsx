@@ -4,6 +4,13 @@ import { getPosts } from '../services/postsService';
 import { X } from "lucide-react"; 
 
 const SinglePost = () => {
+  // Resolve image URL to support both Cloudinary absolute URLs and backend-relative paths
+  const resolveImageUrl = (img) => {
+    const BASE = 'https://research-blog-backend-4b6h.vercel.app/';
+    const path = typeof img === 'string' ? img : (img?.secure_url || img?.url || img?.path || '');
+    if (!path) return '';
+    return /^https?:\/\//i.test(path) ? path : `${BASE}${path.replace(/^\/+/, '')}`;
+  };
   const { id } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -67,10 +74,10 @@ const SinglePost = () => {
             <div
               key={idx}
               className="overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer"
-              onClick={() => setSelectedImage(`https://research-blog-backend-4b6h.vercel.app/${img}`)}
+              onClick={() => setSelectedImage(resolveImageUrl(img))}
             >
               <img
-                src={`https://research-blog-backend-4b6h.vercel.app/${img}`}
+                src={resolveImageUrl(img)}
                 alt={`Post image ${idx + 1}`}
                 className="w-full h-40 object-cover hover:scale-105 transition-transform duration-300"
               />
